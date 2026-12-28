@@ -29,7 +29,7 @@ wedding-album/
 - [x] 後端骨架（設定、錯誤格式、測試）
 - [x] API 規格與實作（[docs/api.md](docs/api.md)）
 - [x] 照片與影片上傳（去重、限流、截止上傳）
-- [ ] 部署（2026-10-15 已上線，實機測試與彩排中；計畫見 [docs/deploy/README.md](docs/deploy/README.md)）
+- [x] 部署（活動結束後已下線；計畫見 [docs/deploy/README.md](docs/deploy/README.md)）
 
 ## Commit 訊息
 

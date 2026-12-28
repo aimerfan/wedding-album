@@ -13,7 +13,7 @@
 也不會讓滑相簿、按讚的請求排隊。網路慢的手機由 nginx 先把整個檔案收完才交給後端，不會佔住 worker。
 ## 狀態
 
-- 2026-10-15 已上線：`https://hungting.date`（Vultr 東京）。
+- 活動結束後已下線，主機已移除。這個資料夾的設定留作重建時參考。
 - 第一次部署的完整步驟在 [init_steps.md](init_steps.md)，只有換主機或重建主機時才要再做。
 - 部署的計畫與選用理由、上線前要驗證與婚禮當天要做的事，見 [docs/deploy/README.md](../docs/deploy/README.md)。
 
@@ -63,11 +63,11 @@ bash /srv/wedding-album/deploy/update.sh
 腳本會 `git pull`、建前端、裝後端套件、重啟兩個池，最後確認 `/api/config` 有回應。
 
 - `deploy/systemd` 有改會自動重新複製並 `daemon-reload`。
-- `deploy/nginx` 有改只會提醒，要自己套用（`hungting.date` 換成實際網域）：
+- `deploy/nginx` 有改只會提醒，要自己套用（`<網域>` 換成實際網域）：
 
   ```bash
   sudo cp /srv/wedding-album/deploy/nginx/wedding-album.conf /etc/nginx/sites-available/
-  sudo sed -i 's/album\.example\.com/hungting.date/g' /etc/nginx/sites-available/wedding-album.conf
+  sudo sed -i 's/album\.example\.com/<網域>/g' /etc/nginx/sites-available/wedding-album.conf
   sudo nginx -t && sudo systemctl reload nginx
   sudo ss -tlnp | grep -E ':(80|443) '
   ```
@@ -81,7 +81,7 @@ bash /srv/wedding-album/deploy/update.sh
 完整檢查（前端、API 分流、上傳、照片檔與快取標頭）：
 
 ```bash
-bash /srv/wedding-album/deploy/smoke-test.sh https://hungting.date 活動碼
+bash /srv/wedding-album/deploy/smoke-test.sh https://<網域> 活動碼
 ```
 
 會建一位「部署測試」賓客、上傳一張照片再刪掉。賓客會留在資料庫，所以**只在婚禮前跑**，`update.sh` 不會自動跑它。

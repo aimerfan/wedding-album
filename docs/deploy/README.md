@@ -25,7 +25,7 @@
 | 項目 | 選擇 | 理由 |
 | --- | --- | --- |
 | Cloudflare | 免費方案 | 代理隱藏主機 IP、提供 HTTPS、快取照片，免費方案就夠 |
-| 網域 | `hungting.date`，在 Cloudflare 買 | 買了 DNS 直接在 Cloudflare。**Cloudflare 不賣 `.tw`**，要 .tw 得在別家買再把 NS 改過來，要等生效 |
+| 網域 | `<網域>`，在 Cloudflare 買 | 買了 DNS 直接在 Cloudflare。**Cloudflare 不賣 `.tw`**，要 .tw 得在別家買再把 NS 改過來，要等生效 |
 | VPS | **Vultr 東京**，High Performance AMD（`vhp-2c-4gb-amd`）· 2 vCPU · 4 GB · 100 GB NVMe · 5 TB／月 · $24／月 | 設定與計費比 GCP 單純，操作簡單；有 Ubuntu **26.04** 映像，內建 Python 3.14，不必自己裝 |
 | VPS 備份 | 開 **Auto Backups**（月費加兩成） | 婚禮後正式備份之前，主機壞掉還有退路 |
 | VPS 登入 | 只用 SSH 金鑰，關閉 root 與密碼登入 | 主機直接暴露在網路上 |
